@@ -171,7 +171,7 @@ class ObjectStoreStorage extends StorageBase {
    * @returns {Promise<Buffer>}
    */
   async read(options) {
-    const objectKey = options.path;
+    const objectKey = `${this.storagePath}${options.path.substring(1)}`;
 
     try {
       const command = new GetObjectCommand({
